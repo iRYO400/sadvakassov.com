@@ -4,8 +4,8 @@ language: Sprache
 help: Hilfe
 gp_alt: Jetzt bei Google Play
 as_alt: Laden im App Store
-hint_ios: Du bist auf iOS, daher steht der App Store vorn.
-hint_android: Du bist auf Android, daher steht Google Play vorn.
+hint_ios: Du nutzt iOS, deshalb steht der App Store an erster Stelle.
+hint_android: Du nutzt Android, deshalb steht Google Play an erster Stelle.
 privacy: Datenschutz
 support: Support
 delete_data: Daten löschen

@@ -4,16 +4,16 @@ language: Dil
 help: Yardım
 gp_alt: Google Play’den indirin
 as_alt: App Store’dan indirin
-hint_ios: iOS kullanıyorsun, bu yüzden App Store başta.
-hint_android: Android kullanıyorsun, bu yüzden Google Play başta.
+hint_ios: iOS kullandığın için App Store ilk sırada.
+hint_android: Android kullandığın için Google Play ilk sırada.
 privacy: Gizlilik
 support: Destek
 delete_data: Verileri sil
 made_by: Akbolat Sadvakassov tarafından yapıldı
 doc_anchor: ""
-r_common: Yaygın
+r_common: Sıradan
 r_rare: Nadir
-r_epic: Epik
+r_epic: Destansı
 r_legendary: Efsanevi
 cls_pistol: Tabanca
 cls_smg: Hafif makineli

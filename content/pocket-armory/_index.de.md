@@ -30,5 +30,5 @@ loot:
 
 help:
   - {title: Support, text: "Bug gefunden? Schreib uns und nenn dein Handymodell.", address: whitesteel400@gmail.com}
-  - {title: Datenschutz, text: "Was das Spiel erfasst, wie Werbung es nutzt und wie du deine Daten löschst.", link_text: Datenschutzerklärung, link: /pocket-armory/privacy/}
+  - {title: Datenschutz, text: "Welche Daten das Spiel erfasst, wie sie für Werbung genutzt werden und wie du sie löschst.", link_text: Datenschutzerklärung, link: /pocket-armory/privacy/}
 ---
