@@ -4,12 +4,19 @@
 <div class="by"><div class="wrap"><a href="/">← Akbolat Sadvakassov</a><span class="sep">/</span><a href="/#projects">{{ T "projects" }}</a>{{ partial "lang-switch.html" . }}</div></div>
 <header class="hero"><div class="stage" aria-hidden="true"><canvas class="stage__floor"></canvas></div><div class="wrap">
   <div class="copy">
-    <div class="app-id"><img src="/bulletverse/icon.png" alt="" width="64" height="64"><p class="kind">{{ .Params.kind }} · <span lang="en">Android</span></p></div>
+    <div class="app-id"><img src="/bulletverse/icon.png" alt="" width="64" height="64"><p class="kind">{{ .Params.kind }} · <span lang="en">Android &amp; iOS</span></p></div>
     <h1>{{ .Title }}{{ with .Params.tagline }}<small>{{ . }}</small>{{ end }}</h1>
     <p class="pitch">{{ .Params.pitch }}</p>
+    {{- /* The stores' own badges, unaltered and 52 px tall (the App Store SVG takes its width from the viewBox).
+           Until a store link exists the badge is not a link, and the status line under it says when. */}}
     <div class="ctas">
-      {{- $btns := slice (dict "link" .Params.testLink "label" .Params.testLabel "cls" "btn--main") (dict "link" .Params.videoLink "label" .Params.videoLabel "cls" "btn--ghost") }}
-      {{- range $btns }}{{ if and .label (not (in (slice "" "#") .link)) }}<a class="btn {{ .cls }}" href="{{ .link }}">{{ .label }}</a>{{ else if .label }}<span class="btn {{ .cls }} is-off" aria-disabled="true">{{ .label }}</span>{{ end }}{{ end }}
+      {{- $stores := slice (dict "img" "images/badges/google-play-en.webp" "link" .Params.playLink "alt" "Get it on Google Play") (dict "img" "images/badges/app-store-en.svg" "link" .Params.appStoreLink "alt" "Download on the App Store") }}
+      {{- range $stores }}{{ $link := .link }}{{ $alt := .alt }}{{ with resources.Get .img }}
+        {{- $w := 0 }}{{ if strings.HasSuffix .RelPermalink ".svg" }}{{ $vb := index (findRESubmatch `viewBox="0 0 ([\d.]+) ([\d.]+)"` .Content 1) 0 }}{{ $w = math.Round (div (mul 52.0 (float (index $vb 1))) (float (index $vb 2))) }}{{ else }}{{ $w = math.Round (div (mul 52.0 .Width) .Height) }}{{ end }}
+        {{- $img := printf `<img src="%s" alt="%s" width="%v" height="52">` .RelPermalink $alt $w | safeHTML }}
+        {{- if and $link (ne $link "#") }}<a class="store" href="{{ $link }}">{{ $img }}</a>{{ else }}<span class="store is-soon" aria-disabled="true">{{ $img }}</span>{{ end }}
+      {{- end }}{{ end }}
+      {{- with .Params.videoLabel }}{{ if and $.Params.videoLink (ne $.Params.videoLink "#") }}<a class="btn btn--ghost" href="{{ $.Params.videoLink }}">{{ . }}</a>{{ else }}<span class="btn btn--ghost is-off" aria-disabled="true">{{ . }}</span>{{ end }}{{ end }}
     </div>
     {{- with .Params.status }}<p class="os-hint">{{ . }}</p>{{ end }}
   </div>

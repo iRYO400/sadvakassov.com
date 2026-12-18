@@ -13,12 +13,12 @@ outputs: [html]
 tagline: Hold the door. Go deeper.
 kind: Game
 pitch: "You are a turret descending into an abandoned bunker of unknown depth, floor by floor. The lift door behind you is your health bar. Swipe to aim; the gun fires automatically while the crosshair is on target."
-status: "In development · Android build · Soft launch on Google Play in April 2027"
+status: "In development · Soft launch on Google Play in April 2027 · App Store later"
 
-# A link of # (or empty) shows a disabled button until the real link exists.
-testLink: "#"
-testLabel: "Google Play · April 2027"
-videoLink: "#"
+# A link of # (or empty) shows the store badge or the button without a link until the real one exists.
+playLink: "#"
+appStoreLink: "#"
+videoLink: "https://www.youtube.com/watch?v=4Ny07fWl6n8"
 videoLabel: Watch gameplay
 studio: Lootonomics
 email: ""
@@ -30,14 +30,14 @@ hero_screens:
 
 features_title: "How it plays"
 features:
-  - title: Tower defense from the turret's seat
-    text: "You don't build the defense, you are the defense."
-  - title: Zombies read at a glance
-    text: "Skin shows the build: fast, basic or heavy. Clothes show who they were: scientists, soldiers in helmets, armored special forces with shields."
-  - title: A cutaway view of the bunker
-    text: "Zombies take different routes between floors, so you can see where the crowd is coming from."
-  - title: Short stops, long runs
-    text: "A stop takes 1 to 3 minutes, then you pick 1 of 3 cards. Ten stops make a chapter with a boss. Depth is your score, and your best depth with a gun unlocks the next one."
+  - title: You're the turret
+    text: "Four guns, each with its own rhythm. Stack cards for a strong build and add frost, fire, lightning or poison to your bullets."
+  - title: Know your zombies
+    text: "Skin shows whether a zombie is fast, basic or heavy. Clothes tell you who they were: scientists, helmeted soldiers or armored special forces with shields."
+  - title: Aim across floors
+    text: "You see several floors at once. Swipe to aim at any zombie as they take different routes down to your lift door."
+  - title: Depth is your score
+    text: "Stops last 1 to 3 minutes, with a boss every ten stops. Pick one of three cards after each stop."
 
 stack:
   - {name: "Unity 6.3 LTS", text: "Engine for the whole game."}

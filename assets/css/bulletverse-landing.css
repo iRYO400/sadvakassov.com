@@ -33,3 +33,6 @@ background:var(--l-accent);color:#14181c;font:400 20px/1 var(--l-display)}
 .hero .wrap>.visual{position:relative;z-index:1}
 @media(max-width:860px){.hero h1{font-size:clamp(2rem,10vw,3.4rem)}}
 .stage__floor{--grid:255,176,0;opacity:.55}
+
+/* a store badge before the store link exists: grey and inert, like the disabled buttons (the author's call) */
+.store.is-soon{cursor:not-allowed}.store.is-soon:hover{translate:none}.store.is-soon img,.store.is-soon:hover img{filter:grayscale(1);opacity:.4}
