@@ -10,7 +10,7 @@ sitemap:
   disable: true
 outputs: [html]
 
-tagline: Hold the door. Go deeper.
+tagline: One finger. Four guns.
 kind: Game
 pitch: "You are a turret descending into an abandoned bunker of unknown depth, floor by floor. The lift door behind you is your health bar. Swipe to aim; the gun fires automatically while the crosshair is on target."
 status: "In development · Soft launch on Google Play in April 2027 · App Store later"
