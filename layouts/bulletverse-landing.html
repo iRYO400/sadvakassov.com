@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- /* BulletVerse landing: same mechanism as landing.html (hero, phones, tech stack, footer) with its own blocks.
+       A link param that is empty or "#" renders a disabled-looking button, not a dead link. */}}
+<div class="by"><div class="wrap"><a href="/">← Akbolat Sadvakassov</a><span class="sep">/</span><a href="/#projects">{{ T "projects" }}</a>{{ partial "lang-switch.html" . }}</div></div>
+<header class="hero"><div class="stage" aria-hidden="true"><canvas class="stage__floor"></canvas></div><div class="wrap">
+  <div class="copy">
+    <div class="app-id"><img src="/bulletverse/icon.png" alt="" width="64" height="64"><p class="kind">{{ .Params.kind }} · <span lang="en">Android</span></p></div>
+    <h1>{{ .Title }}{{ with .Params.tagline }}<small>{{ . }}</small>{{ end }}</h1>
+    <p class="pitch">{{ .Params.pitch }}</p>
+    <div class="ctas">
+      {{- $btns := slice (dict "link" .Params.testLink "label" .Params.testLabel "cls" "btn--main") (dict "link" .Params.videoLink "label" .Params.videoLabel "cls" "btn--ghost") }}
+      {{- range $btns }}{{ if and .label (not (in (slice "" "#") .link)) }}<a class="btn {{ .cls }}" href="{{ .link }}">{{ .label }}</a>{{ else if .label }}<span class="btn {{ .cls }} is-off" aria-disabled="true">{{ .label }}</span>{{ end }}{{ end }}
+    </div>
+    {{- with .Params.status }}<p class="os-hint">{{ . }}</p>{{ end }}
+  </div>
+  <div class="visual"><div class="duo duo--three">
+    {{- range .Params.hero_screens }}<div class="phone"><img src="{{ .img }}" alt="{{ .alt }}" width="1080" height="2340"></div>{{ end -}}
+  </div></div>
+</div></header>
+<section class="sec"><div class="wrap"><h2>{{ .Params.features_title }}</h2><div class="feat">
+  {{- range $i, $f := .Params.features }}<div><span class="feat__n">{{ add $i 1 }}</span><h3>{{ $f.title }}</h3><p>{{ $f.text }}</p></div>{{ end -}}
+</div></div></section>
+{{- with .Params.stack }}
+<section class="sec sec--stack" lang="en"><div class="wrap"><h2>Tech stack</h2><ul class="stack">
+  {{- range . }}<li><b>{{ .name }}</b><span>{{ .text }}</span></li>{{ end -}}
+</ul></div></section>
+{{- end }}
+<footer class="foot"><div class="wrap"><span>{{ .Title }} · © 2026 · {{ .Params.studio | default "Lootonomics" }}{{ with .Params.email }} · <a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</span><a href="/">{{ T "made_by" }} →</a></div></footer>
+{{ partial "hero-stage.html" . }}
+{{ end }}

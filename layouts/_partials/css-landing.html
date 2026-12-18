@@ -1,5 +1,8 @@
 {{- $files := slice "css/landing-fonts.css" "css/landing.css" (.Params.landing_css | default "css/pocket-armory-landing.css") -}}
 {{- $list := slice -}}
 {{- range $files }}{{ $list = $list | append (resources.Get .) }}{{ end -}}
-{{- $css := $list | resources.Concat "css/landing.css" | minify | fingerprint -}}
+{{- /* Each landing needs its own output name, or the second page built reuses the first one's file */ -}}
+{{- $out := "css/landing.css" -}}
+{{- with .Params.landing_css }}{{ if not (eq . "css/pocket-armory-landing.css") }}{{ $out = printf "css/landing-%s" (path.Base .) }}{{ end }}{{ end -}}
+{{- $css := $list | resources.Concat $out | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

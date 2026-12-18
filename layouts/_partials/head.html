@@ -9,6 +9,9 @@
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{- if .Params.noindex }}
+<meta name="robots" content="noindex">
+{{- end }}
 {{- if and .IsTranslated (ne .Kind "404") }}
 {{- $default := index .AllTranslations 0 }}
 {{- range .AllTranslations }}

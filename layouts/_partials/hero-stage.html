@@ -12,7 +12,8 @@ function fit(){var d=Math.min(devicePixelRatio||1,2);W=h.clientWidth;H=h.clientH
 // Ground units: the eye is 1 above the floor, the bottom edge of the hero is z0 away, a cell is g wide.
 function draw(){var yh=H*HORIZON,D=H-yh,f=D/TAN,z0=f/D,cell=Math.max(64,Math.min(110,W/13)),g=cell/D,
   fade=ctx.createLinearGradient(0,yh+D*.08,0,yh+D*.6),n=Math.ceil(3*W/cell),s=p*ROLL%1,j,y;
-  fade.addColorStop(0,'rgba(255,255,255,0)');fade.addColorStop(1,'rgba(255,255,255,.24)');
+  var gc=getComputedStyle(cv).getPropertyValue('--grid').trim()||'255,255,255';
+  fade.addColorStop(0,'rgba('+gc+',0)');fade.addColorStop(1,'rgba('+gc+',.24)');
   ctx.clearRect(0,0,W,H);ctx.strokeStyle=fade;
   // lines along the view, from the vanishing point through each cell corner on the bottom edge
   ctx.lineWidth=1.25;ctx.beginPath();

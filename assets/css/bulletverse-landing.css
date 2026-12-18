@@ -1,0 +1,35 @@
+/* BulletVerse landing: dark steel bunker with an amber hazard accent (layouts/bulletverse-landing.html).
+   Headings use Russo One, text is Rubik, both already loaded by landing-fonts.css. */
+:root{--l-bg:#12161b;--l-surface:#1b2229;--l-ink:#eef1f4;--l-muted:#9eaab6;--l-line:#2a333c;--l-line-strong:#46525e;
+--l-accent:#ffb000;--l-title:#ffb000;--l-display:"Russo One",Impact,sans-serif;--l-display-weight:400;--l-body:"Rubik",system-ui,sans-serif;--l-track:.01em;
+--l-hero:linear-gradient(180deg,#2b343d 0%,#1a2128 55%,#101418 100%);--l-hero-ink:#fff;--l-hero-muted:#b4bfca;--l-hero-line:rgb(255 255 255 / .4);
+--l-radius:12px;--l-bar:#0c0f12;--l-bar-ink:#9eaab6;color-scheme:dark;}
+.hero h1{text-transform:uppercase;text-shadow:0 .06em 0 #000,0 .14em .4em rgb(0 0 0 / .4);overflow-wrap:anywhere}
+.stage__floor{position:absolute;inset:0;width:100%;height:100%}
+.visual::before{left:50%;top:46%;width:120%;aspect-ratio:1.3;border-radius:50%;filter:blur(30px);
+translate:-50% calc(-50% + var(--p) * 70px);background:radial-gradient(closest-side,rgb(255 176 0 / .22),transparent 75%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
+background:repeating-linear-gradient(-45deg,var(--l-accent) 0 14px,#14181c 14px 28px)}
+.hero h1 small{text-transform:none;letter-spacing:.04em;font-size:.34em;line-height:1.3;font-family:var(--l-body);font-weight:500;color:var(--l-hero-muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;
+font:600 16px/1.2 var(--l-body);text-decoration:none;text-align:center;transition:translate .2s ease,box-shadow .2s ease}
+.btn--main{background:var(--l-accent);color:#14181c}
+.btn--ghost{background:transparent;color:var(--l-ink);box-shadow:inset 0 0 0 2px var(--l-line-strong)}
+a.btn:hover{translate:0 -2px;box-shadow:0 10px 18px -6px rgb(0 0 0 / .5)}
+a.btn--ghost:hover{box-shadow:inset 0 0 0 2px var(--l-accent)}
+.btn.is-off{opacity:.4;cursor:not-allowed;background:var(--l-surface);color:var(--l-muted);box-shadow:inset 0 0 0 1px var(--l-line)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:760px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feat>div{position:relative;padding:22px 22px 22px 74px;border:1px solid var(--l-line);border-radius:var(--l-radius);background:var(--l-surface)}
+.feat__n{position:absolute;left:20px;top:22px;display:grid;place-items:center;width:38px;height:38px;border-radius:8px;
+background:var(--l-accent);color:#14181c;font:400 20px/1 var(--l-display)}
+.feat h3{margin:0;font:400 1.2rem/1.2 var(--l-display)}
+.feat p{margin:8px 0 0;color:var(--l-muted)}
+@media (max-width:480px){.feat>div{padding:70px 18px 18px}.feat__n{left:18px;top:18px}}
+/* ---- fixes: hero colours, title fit ---- */
+.hero{background:radial-gradient(ellipse at 70% 45%,#2a2f33 0%,transparent 60%),linear-gradient(180deg,#262e36 0%,#171d23 55%,#0e1114 100%)}
+.hero h1{font-size:clamp(2rem,3.7vw,3.3rem);letter-spacing:0;overflow-wrap:normal;word-break:normal}
+.hero .wrap>.copy{min-width:0;position:relative;z-index:2}
+.hero .wrap>.visual{position:relative;z-index:1}
+@media(max-width:860px){.hero h1{font-size:clamp(2rem,10vw,3.4rem)}}
+.stage__floor{--grid:255,176,0;opacity:.55}
